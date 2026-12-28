@@ -1331,7 +1331,6 @@ body.effects-off .c-card:hover .c-cover {
         <div class="hero-actions">
           <a class="btn-primary" id="dPlotLink" target="_blank" rel="noopener noreferrer"><span class="btn-trace" aria-hidden="true"></span><span class="btn-glyph" aria-hidden="true">&#10022;</span>Explore Adventure</a>
           <a class="btn-secondary" id="dEpicLink" target="_blank" rel="noopener noreferrer"><span class="btn-trace" aria-hidden="true"></span>Campaign Homepage<span class="btn-glyph" aria-hidden="true">&#8599;</span></a>
-          <button class="btn-secondary" id="dModalBtn" type="button"><span class="btn-trace" aria-hidden="true"></span>Quick View</button>
         </div>
       </div>
     </div>
@@ -1584,7 +1583,6 @@ function setActive(idx, scrollThumb) {
   document.getElementById('dSummary').textContent = c.summary;
   document.getElementById('dPlotLink').href = c.plotUrl;
   document.getElementById('dEpicLink').href = c.epicUrl;
-  document.getElementById('dModalBtn').onclick = () => openModal(c);
 
   reelThumbs.forEach((thumb, i) => {
     const isNow = i === activeIdx;

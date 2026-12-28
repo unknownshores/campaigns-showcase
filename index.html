@@ -1189,6 +1189,7 @@ body.effects-off .c-card:hover .c-cover {
 .shared-site-primary :is(a,summary):hover,.shared-site-footer a:hover {color:#ffda9a}
 .shared-site-primary :is(a,summary):focus-visible,.shared-site-footer a:focus-visible {outline:2px solid #f3c98f;outline-offset:2px}
 .shared-site-footer {display:grid;place-items:center;position:relative;z-index:20;isolation:isolate;width:100%;max-width:none;margin:0;padding:.65rem clamp(.8rem,2.5vw,2rem) .85rem;gap:0;border:0;background:#101b22;text-align:center}
+.has-host-footer .shared-site-footer { display:none!important; }
 .shared-site-footer::before {content:"";position:absolute;inset:0 max(1rem,calc((100% - 66rem)/2)) auto;height:1px;background:linear-gradient(90deg,transparent,#be93618c 20% 80%,transparent);pointer-events:none}
 .shared-footer-mark {display:grid;justify-items:center;gap:.15rem;padding:.2rem .5rem}
 .shared-footer-mark img {display:block;width:5.65rem;height:auto}
@@ -1506,6 +1507,13 @@ const CAMPAIGNS = [{"slug": "forest-primeval", "tier": "trailblazers", "tierLabe
 // World Anvil Iframe URL Parameters (?mode=fusion|popout|steam&tier=...&hero=0|1&vault=0|1&campaign=slug&embed=1)
 const params = new URLSearchParams(window.location.search);
 if (params.get('embed') === '1') document.body.classList.add('is-embed');
+// Let the native World Anvil host render its single shared footer and real social controls.
+if (params.get('embed') === '1' && params.get('hostFooter') === '1' && window.parent !== window) {
+  const hostFooter = document.getElementById('bottom-menu');
+  if (hostFooter) hostFooter.hidden = true;
+  document.documentElement.classList.add('has-host-footer');
+}
+
 if (params.get('hero') === '0') {
   document.getElementById('heroStage').style.display = 'none';
   document.querySelector('.brand-rule-divider').style.display = 'none';
